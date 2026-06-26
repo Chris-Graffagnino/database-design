@@ -108,6 +108,24 @@ Goal: correct behavior under concurrency, and safe schema change on live data.
 
 ---
 
+## Reviewing existing code
+
+Use this when the task is to **audit** existing DDL, a migration, or a query rather than design something new. It runs the five phases as a review lens: read what exists, find the gap, name the fix, cite the reference. State the target engine and version first — many findings depend on it.
+
+**Scope the review.** Identify what you're looking at — table/schema DDL, a migration, a query, or an ORM model — and load the matching reference(s) before judging.
+
+**Walk the phases as checks.** For each, report concrete findings (file/line where possible), not generic advice:
+
+- [ ] **Model** — Does every table have a primary key? Are types right (`numeric` for money, `timestamptz`/UTC for instants, real `boolean`)? Any `NULL` columns that should be `NOT NULL`? Surrogate vs. natural key chosen sensibly? → `references/schema-design.md`
+- [ ] **Constrain** — Foreign keys present for every relationship, each with a deliberate `ON DELETE`? Unique constraints for real-world uniqueness rules? Check constraints for domain rules? Integrity enforced in the DB, not just the app? → `references/schema-design.md`
+- [ ] **Index** — FK columns indexed (Postgres won't do it for you)? Indexes for the hot `WHERE`/`JOIN`/`ORDER BY` paths? Composite indexes in equality-then-range order? Any redundant, unused, or low-selectivity indexes to drop? → `references/indexing-and-performance.md`
+- [ ] **Query** — Run `EXPLAIN (ANALYZE, BUFFERS)` / `EXPLAIN ANALYZE` on hot queries. Seq scans on big tables? N+1 patterns? `NOT IN` over a nullable subquery? Functions wrapping indexed columns? `OFFSET` deep-pagination? → `references/indexing-and-performance.md`, `references/antipatterns.md`
+- [ ] **Operate** — Transactions short and isolation chosen on purpose? Lock-ordering consistent? For migrations: is the DDL online/non-blocking for the table's size and engine, or will it lock a hot table? → `references/transactions-and-concurrency.md`, `references/migrations-and-operations.md`
+
+**Report findings by severity.** Lead with correctness/data-integrity risks (missing constraints, wrong types, unsafe migrations), then performance, then style/consistency. For each finding give: what's wrong, why it bites, the concrete fix, and the reference. Cross-check against `references/antipatterns.md` before finishing — it catalogs the common ones with fixes.
+
+---
+
 ## Engine quick-reference
 
 | Concern | PostgreSQL | MySQL (InnoDB) |

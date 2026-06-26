@@ -6,6 +6,8 @@ called out explicitly in the references.
 
 > This file is the cross-tool entry point (Codex, Cursor, and other `AGENTS.md`-aware
 > harnesses). Claude reads `SKILL.md` instead — both point at the same `references/`.
+> For an orientation overview of what this guidance covers, read this file and `SKILL.md`;
+> Claude users can also run the `/database-design:help` slash command.
 
 ## When this guidance applies
 
@@ -17,9 +19,15 @@ data" or "make this query faster," this guidance applies.
 ## How to use it
 
 Work the phases in order: **model → constrain → index → query → operate**. Each phase's
-checklist lives in `SKILL.md`. Unlike Claude's skill system, most harnesses do **not**
-auto-load the reference files — so when a task matches one of the topics below, **open and
-read the matching file before answering**:
+checklist lives in `SKILL.md`. To **audit existing** DDL, migrations, or queries rather
+than design new ones, follow the **"Reviewing existing code"** section of `SKILL.md`,
+which runs the same five phases as a review lens. (Claude users get this as a
+`/database-design:review` slash command; everywhere else, just ask the agent to review
+against this guidance.)
+
+Unlike Claude's skill system, most harnesses do **not** auto-load the reference files — so
+when a task matches one of the topics below, **open and read the matching file before
+answering**:
 
 | Read this file | When the task involves |
 | --- | --- |

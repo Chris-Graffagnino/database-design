@@ -29,6 +29,8 @@ Defaults target **PostgreSQL 16+** and **MySQL 8.0+ (InnoDB)**, with engine-spec
 | `references/mysql.md` | MySQL-specific guidance |
 | `references/antipatterns.md` | Common mistakes to avoid |
 | `references/canonical-sources.md` | Source material and further reading |
+| `.claude/commands/database-design/help.md` | Optional `/database-design:help` slash command (Claude only) |
+| `.claude/commands/database-design/review.md` | Optional `/database-design:review` slash command (Claude only) |
 
 Start with `SKILL.md`, then open the matching file in `references/` for depth on any topic.
 
@@ -36,7 +38,7 @@ Start with `SKILL.md`, then open the matching file in `references/` for depth on
 
 The reference material is identical everywhere — only how the content reaches the model differs by tool:
 
-- **[Claude](https://claude.com/claude-code)** — packaged as a skill via `SKILL.md`. It activates automatically for tasks involving schema design, SQL, indexing, migrations, or query performance, triggering on phrases like "design a schema", "create table", "add an index", "slow query", "EXPLAIN", "migration", "deadlock", "Postgres", and "MySQL".
+- **[Claude](https://claude.com/claude-code)** — packaged as a skill via `SKILL.md`. It activates automatically for tasks involving schema design, SQL, indexing, migrations, or query performance, triggering on phrases like "design a schema", "create table", "add an index", "slow query", "EXPLAIN", "migration", "deadlock", "Postgres", and "MySQL". Two slash commands ship in `.claude/commands/database-design/`: `/database-design:help` for an overview of what the skill covers, and `/database-design:review` to audit a file, directory, or the current diff against the skill.
 - **Codex and other `AGENTS.md`-aware harnesses** — read `AGENTS.md`, which mirrors `SKILL.md` and points at the same references. Most of these tools do not lazy-load files, so open the matching `references/*.md` when a task calls for depth.
 - **Cursor / Windsurf** — copy the content into a rules file (e.g. `.cursor/rules/*.mdc`).
 - **Raw model APIs with no agent loop** — inline `SKILL.md` (and the relevant references) into the system prompt, or inject them via a retrieval step. The YAML frontmatter is inert in this context and can be stripped.
