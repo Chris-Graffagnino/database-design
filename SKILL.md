@@ -4,7 +4,7 @@ description: Relational database design and SQL best practices for building soft
 license: MIT
 metadata:
   version: 1.0.0
-  author: database-claw
+  author: Chris Graffagnino
 ---
 
 # Database Design
